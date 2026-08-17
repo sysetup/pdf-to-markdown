@@ -1,14 +1,5 @@
 <div align="center">
 
-```console
-   ____             __             
-  / __/_ _____ ___ / /___ _____ _/|
- _\ \/ // (_-</ -_) __/ // / _ > _<
-/___/\_, /___/\__/\__/\_,_/ .__//  
-    /___/                /_/       
-> Systems development company.
-```
-
 # PDF → MARKDOWN
 
 ### SEMANTIC RECONSTRUCTION SPECIFICATION
@@ -163,7 +154,14 @@ Release verification combines implemented build/contract checks with maintainer 
 
 <div align="center">
 
-SYSETUP*
+```md
+   ____             __             
+  / __/_ _____ ___ / /___ _____ _/|
+ _\ \/ // (_-</ -_) __/ // / _ > _<
+/___/\_, /___/\__/\__/\_,_/ .__//  
+    /___/                /_/       
+> Systems development company.
+```
 
 Systems development company.  
 Creation and optimization systems.
