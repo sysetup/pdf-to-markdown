@@ -1,0 +1,35 @@
+{
+  "p10_findings": {
+    "book_id": "book-alpha",
+    "run_id": "run-p10-example",
+    "created_utc": "2026-08-15T20:00:00Z",
+    "run_status": "SUCCESS",
+    "summary": {
+      "candidate_count": 1,
+      "confirmed_count": 1,
+      "repaired_count": 1,
+      "blocked_count": 0,
+      "false_positive_count": 0,
+      "manual_review_count": 0
+    },
+    "findings": [
+      {
+        "finding_id": "P10-F0001",
+        "detector_id": "P10-D001",
+        "severity": "S2_HIGH",
+        "status": "repaired",
+        "defect_class": "hard_wrap_prose",
+        "location": {
+          "path": "dist/book-alpha/book-alpha.md",
+          "line_start": 120,
+          "line_end": 122,
+          "page_label": "42"
+        },
+        "evidence": [],
+        "repair_id": "P10-R0001",
+        "residual_risk": "none",
+        "notes": []
+      }
+    ]
+  }
+}

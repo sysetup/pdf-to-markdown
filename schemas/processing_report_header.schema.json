@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/processing_report_header.schema.json",
+  "title": "Processing Report Header",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_type",
+    "project_version",
+    "phase",
+    "run_id",
+    "phase_status",
+    "block_reason",
+    "pdf_available",
+    "pdf_confrontation_status",
+    "critical_issues_count",
+    "major_issues_count",
+    "minor_issues_count",
+    "next_phase"
+  ],
+  "properties": {
+    "report_type": {
+      "type": "string",
+      "const": "processing_report"
+    },
+    "project_version": {
+      "description": "Canonical project version. Must match the repository root VERSION file.",
+      "type": "string",
+      "const": "0.1.0-dev"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "phase_status": {
+      "description": "Artifact-local alias of the canonical run outcome state: complete=SUCCESS, partial=PARTIAL, blocked=BLOCKED, failed=FAILED.",
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    },
+    "block_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "MISSING_INPUT",
+        "INVALID_MANIFEST",
+        "INVALID_PHASE",
+        "UNREADABLE_PDF",
+        "UNUSABLE_PRIOR_ARTIFACT",
+        "SECURITY_BLOCK",
+        "TRUNCATION_RISK",
+        "VALIDATION_BLOCKED",
+        "UNSAFE_HTML",
+        "TOOL_FAILURE",
+        "PDF_HASH_MISMATCH"
+      ]
+    },
+    "pdf_available": {
+      "type": "boolean"
+    },
+    "pdf_confrontation_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "blocked",
+        "not_required"
+      ]
+    },
+    "current_checkpoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "critical_issues_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "major_issues_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "minor_issues_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "next_phase": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    }
+  }
+}

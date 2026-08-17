@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/blocking_state.schema.json",
+  "title": "Blocking State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "block_type",
+    "phase",
+    "run_status",
+    "block_reason",
+    "next_action",
+    "timestamp_utc",
+    "detail",
+    "required_to_unblock"
+  ],
+  "properties": {
+    "block_type": {
+      "type": "string",
+      "const": "phase_blocked"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "run_status": {
+      "type": "string",
+      "const": "BLOCKED"
+    },
+    "block_reason": {
+      "type": "string",
+      "enum": [
+        "MISSING_INPUT",
+        "INVALID_MANIFEST",
+        "INVALID_PHASE",
+        "UNREADABLE_PDF",
+        "UNUSABLE_PRIOR_ARTIFACT",
+        "SECURITY_BLOCK",
+        "TRUNCATION_RISK",
+        "VALIDATION_BLOCKED",
+        "UNSAFE_HTML",
+        "TOOL_FAILURE",
+        "PDF_HASH_MISMATCH"
+      ]
+    },
+    "next_action": {
+      "type": "string",
+      "enum": [
+        "RETRY",
+        "ESCALATE",
+        "MANUAL_REVIEW",
+        "SEGMENT_AND_RESUME"
+      ]
+    },
+    "timestamp_utc": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "required_to_unblock": {
+      "type": "string"
+    }
+  }
+}

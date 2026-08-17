@@ -1,0 +1,1321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/run_manifest.schema.json",
+  "title": "Run Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_version",
+    "run_id",
+    "phase",
+    "mode",
+    "execution_scope",
+    "execution_ledger",
+    "inputs",
+    "product_output",
+    "pdf_processing",
+    "visual_asset_policy",
+    "diagram_policy",
+    "quality_gates"
+  ],
+  "properties": {
+    "project_version": {
+      "description": "Canonical project version. Must match the repository root VERSION file.",
+      "type": "string",
+      "const": "0.1.0-dev"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "const": "execute"
+    },
+    "execution_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document",
+        "diagrams"
+      ],
+      "properties": {
+        "document": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "segments",
+            "active_segment_id"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "all",
+                "declared_segments"
+              ]
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "physical_page_start",
+                  "physical_page_end",
+                  "overlap_with_previous_pages",
+                  "overlap_reason"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                    "minLength": 1
+                  },
+                  "physical_page_start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "physical_page_end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "overlap_with_previous_pages": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "overlap_reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "overlap_with_previous_pages": {
+                          "const": 0
+                        }
+                      },
+                      "required": [
+                        "overlap_with_previous_pages"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "overlap_reason": {
+                          "const": null
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "overlap_with_previous_pages": {
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "overlap_with_previous_pages"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "overlap_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "uniqueItems": true
+            },
+            "active_segment_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "all"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "segments": {
+                    "maxItems": 0
+                  },
+                  "active_segment_id": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "declared_segments"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "segments": {
+                    "minItems": 2
+                  },
+                  "active_segment_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "Document scope for the current phase run. 'all' covers the complete readable PDF. 'declared_segments' executes one explicitly identified segment of a complete ordered segment plan for the same phase. Cross-item ordering, coverage, active-ID membership, and overlap invariants are normative semantic checks defined by the runtime contract."
+        },
+        "diagrams": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "diagram_ids",
+            "batch_id"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "all_diagrams",
+                "diagram_id",
+                "diagram_batch"
+              ]
+            },
+            "diagram_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "batch_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "all_diagrams"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "diagram_ids": {
+                    "maxItems": 0
+                  },
+                  "batch_id": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "diagram_id"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "diagram_ids": {
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "batch_id": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "diagram_batch"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "diagram_ids": {
+                    "minItems": 1
+                  },
+                  "batch_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "tables": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "table_ids",
+            "batch_id"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "all_tables",
+                "table_id",
+                "table_batch"
+              ]
+            },
+            "table_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "batch_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "all_tables"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "table_ids": {
+                    "maxItems": 0
+                  },
+                  "batch_id": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "table_id"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "table_ids": {
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "batch_id": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "table_batch"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "table_ids": {
+                    "minItems": 1
+                  },
+                  "batch_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "pages": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "page_ranges",
+            "batch_id"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "all_pages",
+                "page_range",
+                "page_batch"
+              ]
+            },
+            "page_ranges": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "batch_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "all_pages"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "page_ranges": {
+                    "maxItems": 0
+                  },
+                  "batch_id": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "page_range"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "page_ranges": {
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "batch_id": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "page_batch"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "page_ranges": {
+                    "minItems": 1
+                  },
+                  "batch_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "execution_ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_stop_policy"
+      ],
+      "properties": {
+        "report_stop_policy": {
+          "description": "Controls whether the LLM pauses and reports after every ledger task, never pauses for successful tasks, or pauses only on blockers.",
+          "type": "string",
+          "enum": [
+            "after_each_task",
+            "continue",
+            "on_blocker"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_basename"
+      ],
+      "properties": {
+        "source_basename": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "pdf_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "markdown_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_dir": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prior_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "prior_handoff_note_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "product_output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "book_id",
+        "book_title",
+        "work_root",
+        "dist_root",
+        "final_markdown_path",
+        "assets_dir",
+        "visual_asset_filename_pattern",
+        "visual_asset_dir_pattern",
+        "diagram_dir_pattern",
+        "diagram_filename_pattern"
+      ],
+      "properties": {
+        "book_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "book_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dist_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "final_markdown_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assets_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "diagram_dir_pattern": {
+          "type": "string",
+          "const": "assets/diagrams/ch-{chapter}/p-{page}/"
+        },
+        "diagram_filename_pattern": {
+          "type": "string",
+          "const": "{source_label_slug}"
+        },
+        "visual_asset_dir_pattern": {
+          "type": "string",
+          "const": "assets/{asset_type}/ch-{chapter}/p-{page}/"
+        },
+        "visual_asset_filename_pattern": {
+          "type": "string",
+          "const": "{source_label_slug}"
+        }
+      }
+    },
+    "pdf_processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ocr_mode",
+        "image_handling",
+        "image_output_format",
+        "table_handling",
+        "active_html"
+      ],
+      "properties": {
+        "ocr_mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "disabled",
+            "required"
+          ]
+        },
+        "image_handling": {
+          "type": "string",
+          "enum": [
+            "externalize",
+            "preserve_references"
+          ]
+        },
+        "table_handling": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "html_when_semantically_required"
+          ]
+        },
+        "active_html": {
+          "type": "string",
+          "const": "forbidden"
+        },
+        "image_output_format": {
+          "type": "string",
+          "const": "png"
+        }
+      }
+    },
+    "diagram_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "processing_mode",
+        "scope",
+        "delivery",
+        "artifact_dir_pattern",
+        "outputs",
+        "code_notation_strategy",
+        "allowed_code_notations"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "const": "all_diagrams"
+        },
+        "delivery": {
+          "type": "string",
+          "const": "external_artifacts_embedded_links"
+        },
+        "artifact_dir_pattern": {
+          "type": "string",
+          "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(product_output\\.(visual_asset_dir_pattern|diagram_dir_pattern)|assets/(diagrams|figures|tables|images|charts|screenshots|illustrations)/[^\\r\\n]+)$"
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "png_crop",
+            "semantic_model_yaml",
+            "diagram_code"
+          ],
+          "properties": {
+            "png_crop": {
+              "type": "string",
+              "enum": [
+                "required",
+                "disabled"
+              ]
+            },
+            "semantic_model_yaml": {
+              "type": "string",
+              "enum": [
+                "required",
+                "disabled"
+              ]
+            },
+            "diagram_code": {
+              "type": "string",
+              "enum": [
+                "required",
+                "disabled"
+              ]
+            }
+          }
+        },
+        "code_notation_strategy": {
+          "type": "string",
+          "enum": [
+            "best_semantic_fit",
+            "disabled"
+          ]
+        },
+        "allowed_code_notations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "plantuml",
+              "structurizr",
+              "d2",
+              "mermaid",
+              "graphviz",
+              "bpmn",
+              "dmn",
+              "latex",
+              "markdown_table"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "processing_mode": {
+          "type": "string",
+          "enum": [
+            "semantic_and_code",
+            "png_only",
+            "disabled"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "processing_mode": {
+                "const": "semantic_and_code"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outputs": {
+                "properties": {
+                  "png_crop": {
+                    "const": "required"
+                  },
+                  "semantic_model_yaml": {
+                    "const": "required"
+                  },
+                  "diagram_code": {
+                    "const": "required"
+                  }
+                }
+              },
+              "code_notation_strategy": {
+                "const": "best_semantic_fit"
+              },
+              "allowed_code_notations": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "processing_mode": {
+                "const": "png_only"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outputs": {
+                "properties": {
+                  "png_crop": {
+                    "const": "required"
+                  },
+                  "semantic_model_yaml": {
+                    "const": "disabled"
+                  },
+                  "diagram_code": {
+                    "const": "disabled"
+                  }
+                }
+              },
+              "code_notation_strategy": {
+                "const": "disabled"
+              },
+              "allowed_code_notations": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "processing_mode": {
+                "const": "disabled"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outputs": {
+                "properties": {
+                  "png_crop": {
+                    "const": "disabled"
+                  },
+                  "semantic_model_yaml": {
+                    "const": "disabled"
+                  },
+                  "diagram_code": {
+                    "const": "disabled"
+                  }
+                }
+              },
+              "code_notation_strategy": {
+                "const": "disabled"
+              },
+              "allowed_code_notations": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "quality_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "require_internal_link_validation",
+        "require_pdf_confrontation_if_available",
+        "require_output_sanitization",
+        "require_artifact_hashes_if_available",
+        "require_visual_asset_png_integrity",
+        "require_semantic_diagram_package_completeness",
+        "require_diagram_chunk_integrity"
+      ],
+      "properties": {
+        "require_internal_link_validation": {
+          "type": "boolean"
+        },
+        "require_pdf_confrontation_if_available": {
+          "type": "boolean"
+        },
+        "require_output_sanitization": {
+          "type": "boolean"
+        },
+        "require_artifact_hashes_if_available": {
+          "type": "boolean"
+        },
+        "require_diagram_chunk_integrity": {
+          "type": "boolean"
+        },
+        "require_visual_asset_png_integrity": {
+          "type": "boolean"
+        },
+        "require_semantic_diagram_package_completeness": {
+          "type": "boolean"
+        },
+        "require_final_markdown_exists": {
+          "type": "boolean"
+        },
+        "require_renderer_parse_validation": {
+          "type": "boolean"
+        },
+        "require_pdf_confrontation_if_pdf_available": {
+          "type": "boolean"
+        },
+        "require_page_label_map_if_pdf_available": {
+          "type": "boolean"
+        },
+        "require_table_grid_validation_if_pdf_available": {
+          "type": "boolean"
+        },
+        "require_source_index_validation_if_source_index_exists": {
+          "type": "boolean"
+        },
+        "require_glossary_validation_if_source_glossary_exists": {
+          "type": "boolean"
+        },
+        "require_asset_existence_validation": {
+          "type": "boolean"
+        },
+        "require_manifest_hash_updates_if_modified": {
+          "type": "boolean"
+        }
+      }
+    },
+    "p10_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_source_pdf_sha256",
+        "master_prompt_path",
+        "product_markdown_files",
+        "p9_artifacts",
+        "user_regression_examples",
+        "optional_error_corpus_dir",
+        "page_label_map_path",
+        "cleanup_policy",
+        "performance_policy"
+      ],
+      "properties": {
+        "expected_source_pdf_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "master_prompt_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "product_markdown_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "p9_artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "processing_report",
+            "validation_findings",
+            "qa_checklist",
+            "book_manifest",
+            "artifact_manifest",
+            "diagram_index"
+          ],
+          "properties": {
+            "processing_report": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validation_findings": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "qa_checklist": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "book_manifest": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "artifact_manifest": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "diagram_index": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "user_regression_examples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "optional_error_corpus_dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_label_map_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cleanup_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repair_mode",
+            "allow_pdf_confrontation",
+            "allow_renderer_validation",
+            "allow_static_automated_repairs",
+            "active_html",
+            "max_unresolved_high_findings_for_success",
+            "max_unresolved_medium_findings_for_success"
+          ],
+          "properties": {
+            "repair_mode": {
+              "type": "string",
+              "enum": [
+                "repair_when_evidenced",
+                "report_only"
+              ]
+            },
+            "allow_pdf_confrontation": {
+              "type": "boolean"
+            },
+            "allow_renderer_validation": {
+              "type": "boolean"
+            },
+            "allow_static_automated_repairs": {
+              "type": "boolean",
+              "const": false
+            },
+            "active_html": {
+              "type": "string",
+              "const": "forbidden"
+            },
+            "max_unresolved_high_findings_for_success": {
+              "type": "integer",
+              "const": 0
+            },
+            "max_unresolved_medium_findings_for_success": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "performance_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_pdf_confrontation_pages_per_run",
+            "max_table_evidence_bundles_per_run",
+            "timeout_seconds",
+            "on_timeout",
+            "segmentation_required_when_budget_exceeded"
+          ],
+          "properties": {
+            "max_pdf_confrontation_pages_per_run": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "max_table_evidence_bundles_per_run": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "timeout_seconds": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "on_timeout": {
+              "type": "string",
+              "const": "emit_partial_and_halt"
+            },
+            "segmentation_required_when_budget_exceeded": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "visual_asset_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extraction_scope",
+        "output_format",
+        "markdown_embedding",
+        "classify_visual_objects",
+        "semantic_processing_requires_positive_diagram_classification",
+        "non_diagram_image_processing_mode"
+      ],
+      "properties": {
+        "extraction_scope": {
+          "type": "string",
+          "enum": [
+            "all_visual_objects",
+            "diagrams_only",
+            "none"
+          ]
+        },
+        "output_format": {
+          "type": "string",
+          "const": "png"
+        },
+        "markdown_embedding": {
+          "type": "string",
+          "enum": [
+            "embedded_png_link",
+            "preserve_source_reference",
+            "none"
+          ]
+        },
+        "classify_visual_objects": {
+          "type": "boolean"
+        },
+        "semantic_processing_requires_positive_diagram_classification": {
+          "type": "boolean",
+          "const": true
+        },
+        "non_diagram_image_processing_mode": {
+          "type": "string",
+          "enum": [
+            "png_only",
+            "preserve_reference",
+            "skip"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "diagram_policy": {
+            "properties": {
+              "processing_mode": {
+                "const": "png_only"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality_gates": {
+            "properties": {
+              "require_semantic_diagram_package_completeness": {
+                "const": false
+              },
+              "require_diagram_chunk_integrity": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "diagram_policy": {
+            "properties": {
+              "processing_mode": {
+                "const": "disabled"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality_gates": {
+            "properties": {
+              "require_semantic_diagram_package_completeness": {
+                "const": false
+              },
+              "require_diagram_chunk_integrity": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "diagram_policy": {
+            "properties": {
+              "processing_mode": {
+                "const": "semantic_and_code"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality_gates": {
+            "properties": {
+              "require_semantic_diagram_package_completeness": {
+                "const": true
+              },
+              "require_diagram_chunk_integrity": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "P10"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "p10_policy"
+        ],
+        "properties": {
+          "execution_scope": {
+            "required": [
+              "tables",
+              "pages"
+            ]
+          },
+          "inputs": {
+            "properties": {
+              "markdown_path": {
+                "type": "string",
+                "pattern": "^\\./dist/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*\\.md$"
+              }
+            }
+          },
+          "quality_gates": {
+            "required": [
+              "require_final_markdown_exists",
+              "require_renderer_parse_validation",
+              "require_pdf_confrontation_if_pdf_available",
+              "require_page_label_map_if_pdf_available",
+              "require_table_grid_validation_if_pdf_available",
+              "require_source_index_validation_if_source_index_exists",
+              "require_glossary_validation_if_source_glossary_exists",
+              "require_asset_existence_validation",
+              "require_manifest_hash_updates_if_modified"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "phase": {
+              "const": "P10"
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "p10_policy"
+          ]
+        }
+      }
+    }
+  ]
+}

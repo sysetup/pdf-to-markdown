@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/visual_asset_inventory.schema.json",
+  "title": "Visual Asset Inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_version",
+    "book_id",
+    "phase",
+    "visual_assets"
+  ],
+  "properties": {
+    "project_version": {
+      "description": "Canonical project version. Must match the repository root VERSION file.",
+      "type": "string",
+      "const": "0.1.0-dev"
+    },
+    "book_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "const": "P1"
+    },
+    "visual_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "visual_id",
+          "page_label",
+          "physical_page",
+          "printed_page_label",
+          "page_label_basis",
+          "source_label",
+          "source_label_slug",
+          "asset_type",
+          "asset_dir",
+          "asset_filename",
+          "asset_path",
+          "source_order",
+          "visual_class",
+          "classification_confidence",
+          "semantic_processing_eligible",
+          "extraction_action",
+          "output_format",
+          "blocker"
+        ],
+        "properties": {
+          "visual_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_object_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "physical_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "source_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "candidate_caption": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visual_class": {
+            "type": "string",
+            "enum": [
+              "diagram",
+              "chart",
+              "table_as_image",
+              "screenshot",
+              "photograph",
+              "illustration",
+              "decorative",
+              "logo",
+              "unknown"
+            ]
+          },
+          "classification_confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "semantic_processing_eligible": {
+            "type": "boolean"
+          },
+          "extraction_action": {
+            "type": "string",
+            "enum": [
+              "semantic_and_code",
+              "png_only",
+              "preserve_reference",
+              "skip",
+              "disabled_by_manifest"
+            ]
+          },
+          "output_format": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "png",
+              null
+            ]
+          },
+          "png_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "markdown_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "diagram_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "semantic_model_yaml_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "required",
+              "disabled_by_manifest",
+              "not_applicable",
+              null
+            ]
+          },
+          "diagram_code_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "required",
+              "disabled_by_manifest",
+              "not_applicable",
+              null
+            ]
+          },
+          "blocker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "printed_page_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page_label_basis": {
+            "type": "string",
+            "enum": [
+              "visible_printed_folio",
+              "source_toc_or_index",
+              "adjacent_scheme_inference",
+              "pdf_page_labels_metadata",
+              "physical_fallback",
+              "unresolved"
+            ]
+          },
+          "source_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source-visible caption/object label such as Table 3-1: UML Views and Diagrams."
+          },
+          "source_label_slug": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "asset_type": {
+            "type": "string",
+            "enum": [
+              "diagrams",
+              "tables",
+              "figures",
+              "images",
+              "charts",
+              "screenshots",
+              "illustrations",
+              "decorative",
+              "logos",
+              "unknown"
+            ]
+          },
+          "asset_dir": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^assets/[a-z0-9-]+/ch-[A-Za-z0-9-]+/p-[A-Za-z0-9-]+/$"
+          },
+          "asset_filename": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.png$"
+          },
+          "asset_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^assets/[a-z0-9-]+/ch-[A-Za-z0-9-]+/p-[A-Za-z0-9-]+/[a-z0-9]+(?:-[a-z0-9]+)*\\.png$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "visual_class": {
+                  "enum": [
+                    "photograph",
+                    "illustration",
+                    "decorative",
+                    "logo",
+                    "unknown"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "semantic_processing_eligible": {
+                  "const": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "semantic_processing_eligible": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "extraction_action": {
+                  "not": {
+                    "const": "semantic_and_code"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "extraction_action": {
+                  "const": "semantic_and_code"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "semantic_processing_eligible": {
+                  "const": true
+                },
+                "output_format": {
+                  "const": "png"
+                },
+                "asset_path": {
+                  "type": "string",
+                  "pattern": "^assets/[a-z0-9-]+/ch-[A-Za-z0-9-]+/p-[A-Za-z0-9-]+/[a-z0-9]+(?:-[a-z0-9]+)*\\.png$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "extraction_action": {
+                  "const": "png_only"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "output_format": {
+                  "const": "png"
+                },
+                "asset_path": {
+                  "type": "string",
+                  "pattern": "^assets/[a-z0-9-]+/ch-[A-Za-z0-9-]+/p-[A-Za-z0-9-]+/[a-z0-9]+(?:-[a-z0-9]+)*\\.png$"
+                },
+                "semantic_model_yaml_status": {
+                  "enum": [
+                    "disabled_by_manifest",
+                    "not_applicable",
+                    null
+                  ]
+                },
+                "diagram_code_status": {
+                  "enum": [
+                    "disabled_by_manifest",
+                    "not_applicable",
+                    null
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

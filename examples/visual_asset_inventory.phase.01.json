@@ -1,0 +1,34 @@
+{
+  "project_version": "0.1.0-dev",
+  "book_id": "book-alpha",
+  "phase": "P1",
+  "visual_assets": [
+    {
+      "visual_id": "vis-001",
+      "source_object_id": "fig-1.2",
+      "page_label": "25",
+      "physical_page": 31,
+      "printed_page_label": "25",
+      "page_label_basis": "visible_printed_folio",
+      "source_label": "Figure 1.2 Example architecture",
+      "source_label_slug": "figure-1-2-example-architecture",
+      "asset_type": "images",
+      "asset_dir": "assets/images/ch-01/p-025/",
+      "asset_filename": "figure-1-2-example-architecture.png",
+      "asset_path": "assets/images/ch-01/p-025/figure-1-2-example-architecture.png",
+      "source_order": 12,
+      "candidate_caption": "Figure 1.2 Example architecture",
+      "visual_class": "photograph",
+      "classification_confidence": "high",
+      "semantic_processing_eligible": false,
+      "extraction_action": "png_only",
+      "output_format": "png",
+      "png_path": "work/phases/phase-01/book-alpha.images.phase.01/vis-001.png",
+      "markdown_reference": "![Figure 1.2 Example architecture](<./assets/images/ch-01/p-025/figure-1-2-example-architecture.png>)",
+      "diagram_id": null,
+      "semantic_model_yaml_status": "not_applicable",
+      "diagram_code_status": "not_applicable",
+      "blocker": null
+    }
+  ]
+}

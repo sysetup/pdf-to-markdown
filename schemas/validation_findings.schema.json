@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/validation_findings.schema.json",
+  "title": "Validation Findings Header",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_type",
+    "phase",
+    "run_id",
+    "overall_status",
+    "metrics_evaluated",
+    "blocking_metric_count"
+  ],
+  "properties": {
+    "report_type": {
+      "type": "string",
+      "const": "validation_findings"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "overall_status": {
+      "description": "Artifact-local alias of the canonical run outcome state: pass=SUCCESS, partial=PARTIAL, blocked=BLOCKED, failed=FAILED.",
+      "type": "string",
+      "enum": [
+        "pass",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    },
+    "metrics_evaluated": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blocking_metric_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

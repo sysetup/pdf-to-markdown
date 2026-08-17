@@ -1,0 +1,73 @@
+project_version: "0.1.0-dev"
+run_id: 2026-05-10T00:00:00Z-book-alpha-p1 # Options: required non-empty stable run identifier
+phase: P1 # Options: P1, P2, P3, P4, P5, P6, P7, P8, P9, P10; current: P1
+mode: execute
+
+execution_scope: # Options: required object declaring document and diagram scope
+  document: # Options: full document or explicit segmented sub-run
+    mode: all # Options: all, declared_segments; current: all
+    segments: [] # Empty for all; complete ordered physical-page plan for declared_segments
+    active_segment_id: null # Null for all; must name one declared segment otherwise
+  diagrams: # Options: required object preserving the common diagram scope contract
+    mode: all_diagrams # Options: all_diagrams, diagram_id, diagram_batch; current: all_diagrams
+    diagram_ids: [] # Options: unique non-empty diagram IDs; empty only for all_diagrams
+    batch_id: null # Options: null except for diagram_batch, where a non-empty batch ID is required
+
+execution_ledger: # Options: required execution-ledger policy object
+  report_stop_policy: on_blocker # Options: after_each_task, continue, on_blocker; current: on_blocker
+
+inputs: # Options: required source and prior-artifact path object
+  source_basename: book-alpha # Options: required lowercase product basename; pattern: ^[a-z0-9][a-z0-9._-]*$
+  pdf_path: ../external-input/book-alpha.pdf # Paths may be absolute or relative, inside or outside workspace; null when unavailable
+  markdown_path: null # Absolute or relative path anywhere explicitly declared; null when P1 starts from PDF
+  image_dir: null # Absolute or relative path anywhere explicitly declared, or null
+  prior_artifacts: [] # Zero or more absolute or relative explicitly declared paths
+  prior_handoff_note_path: null # Absolute or relative explicitly declared path, or null
+
+product_output: # Required role-rooted path object; roots may be internal/external and absolute/relative
+  book_id: book-alpha # Options: required lowercase product identifier
+  book_title: Book Alpha # Options: required non-empty source-grounded title
+  work_root: ../external-work/book-alpha/ # Example: external relative work root; absolute paths are also allowed
+  dist_root: ../external-dist/book-alpha/ # Example: external relative distribution root; absolute paths are also allowed
+  final_markdown_path: ../external-dist/book-alpha/book-alpha.md # Must resolve under product_output.dist_root
+  assets_dir: ../external-dist/book-alpha/assets/ # Must resolve under product_output.dist_root
+  visual_asset_dir_pattern: assets/{asset_type}/ch-{chapter}/p-{page}/ # Options: exact type-specific visual asset pattern
+  visual_asset_filename_pattern: "{source_label_slug}" # Options: exact source-label slug filename pattern
+  diagram_dir_pattern: assets/diagrams/ch-{chapter}/p-{page}/ # Options: exact diagram asset pattern
+  diagram_filename_pattern: "{source_label_slug}" # Options: exact source-label slug diagram filename pattern
+
+pdf_processing: # Options: required PDF-processing policy object
+  ocr_mode: auto # Options: auto, disabled, required; current: auto
+  image_handling: externalize # Options: externalize, preserve_references; current: externalize
+  image_output_format: png # Options: png only; current: png
+  table_handling: markdown # Options: markdown, html_when_semantically_required; current: markdown
+  active_html: forbidden # Options: forbidden only; current: forbidden
+
+visual_asset_policy: # Options: required visual-routing policy object
+  extraction_scope: all_visual_objects # Options: all_visual_objects, diagrams_only, none; current: all_visual_objects
+  output_format: png # Options: png only; current: png
+  markdown_embedding: embedded_png_link # Options: embedded_png_link, preserve_source_reference, none; current: embedded_png_link
+  classify_visual_objects: true # Options: true only; current: true
+  semantic_processing_requires_positive_diagram_classification: true # Options: true only; current: true
+  non_diagram_image_processing_mode: png_only # Options: png_only, preserve_reference, skip; current: png_only
+
+diagram_policy: # Options: required diagram-routing policy object
+  processing_mode: png_only # Options: semantic_and_code, png_only, disabled; current: png_only
+  scope: all_diagrams # Options: all_diagrams only; current: all_diagrams
+  delivery: external_artifacts_embedded_links # Options: external_artifacts_embedded_links only
+  artifact_dir_pattern: product_output.visual_asset_dir_pattern # Options: product_output.visual_asset_dir_pattern, product_output.diagram_dir_pattern, or product-relative assets pattern
+  outputs: # Options: required output selection object matching processing_mode
+    png_crop: required # Options: required, disabled; current: required
+    semantic_model_yaml: disabled # Options: required, disabled; current: disabled
+    diagram_code: disabled # Options: required, disabled; current: disabled
+  code_notation_strategy: disabled # Options: best_semantic_fit, disabled; current: disabled
+  allowed_code_notations: [] # Options: valid notation names; empty when code notation is disabled
+
+quality_gates: # Options: required boolean acceptance-gate object
+  require_internal_link_validation: true # Options: true or false; current: true
+  require_pdf_confrontation_if_available: true # Options: true or false; current: true
+  require_output_sanitization: true # Options: true or false; current: true
+  require_artifact_hashes_if_available: true # Options: true or false; current: true
+  require_visual_asset_png_integrity: true # Options: true or false; current: true
+  require_semantic_diagram_package_completeness: false # Options: true or false; false for png_only
+  require_diagram_chunk_integrity: false # Options: true or false; false for png_only

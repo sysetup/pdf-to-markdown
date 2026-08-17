@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/artifact_manifest.schema.json",
+  "title": "Artifact Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_version",
+    "run_id",
+    "phase",
+    "run_status",
+    "source_of_truth",
+    "next_action",
+    "artifacts"
+  ],
+  "properties": {
+    "project_version": {
+      "description": "Canonical project version. Must match the repository root VERSION file.",
+      "type": "string",
+      "const": "0.1.0-dev"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "run_status": {
+      "description": "Canonical outcome state for the run and the normative source for cross-artifact status interpretation.",
+      "type": "string",
+      "enum": [
+        "SUCCESS",
+        "PARTIAL",
+        "BLOCKED",
+        "FAILED"
+      ]
+    },
+    "source_of_truth": {
+      "type": "string"
+    },
+    "next_action": {
+      "type": "string",
+      "enum": [
+        "RETRY",
+        "ESCALATE",
+        "CONTINUE_TO_NEXT_PHASE",
+        "MANUAL_REVIEW",
+        "SEGMENT_AND_RESUME"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "filename",
+          "kind",
+          "sha256",
+          "lineage"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "lineage": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

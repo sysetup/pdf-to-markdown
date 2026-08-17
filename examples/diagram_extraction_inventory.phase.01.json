@@ -1,0 +1,51 @@
+{
+  "project_version": "0.1.0-dev",
+  "book_id": "book-alpha",
+  "run_id": "20260815T210000Z-book-alpha-P1",
+  "phase": "P1",
+  "diagrams": [
+    {
+      "inventory_id": "diag-inv-001",
+      "visual_id": "vis-004",
+      "candidate_diagram_id": "diagram-004",
+      "source_identifier": "Figure 2.1",
+      "page_label": "42",
+      "physical_page": 48,
+      "chapter_number": "02",
+      "section_number": "2.1",
+      "source_order": 20,
+      "source_representation": {
+        "kind": "page_region_crop",
+        "extraction_method": "page crop",
+        "bbox": {
+          "x": 72,
+          "y": 144,
+          "width": 420,
+          "height": 260,
+          "units": "pdf_points"
+        },
+        "crop_path": "work/diagrams/diagram-004/candidate.phase.01.png",
+        "pdf_object_ids": [],
+        "image_object_ids": []
+      },
+      "evidence_bundle_path": "work/diagrams/diagram-004/evidence_bundle.phase.01.yaml",
+      "evidence_channels": {
+        "ocr": "pending",
+        "pdf_text": "available",
+        "vector_primitives": "not_present",
+        "layout_geometry": "available",
+        "caption": "available",
+        "nearby_text": "available",
+        "legend_or_callouts": "not_present"
+      },
+      "caption_candidate": "Figure 2.1 Deployment overview",
+      "extractability": "requires_crop",
+      "recovery_strategy": "png_only; semantic reconstruction disabled by manifest",
+      "candidate_diagram_code_notations": [],
+      "confidence": "high",
+      "notes": [
+        "Linked to visual inventory entry vis-004."
+      ]
+    }
+  ]
+}

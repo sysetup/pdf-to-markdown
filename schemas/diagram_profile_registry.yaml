@@ -1,0 +1,1060 @@
+project_version: "0.1.0-dev"
+profiles:
+- name: uml_class_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - mermaid
+  - graphviz
+  - d2
+  known_losses: []
+  examples: []
+- name: uml_object_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_package_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_component_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - structurizr
+  known_losses: []
+  examples: []
+- name: uml_composite_structure_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_use_case_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - graphviz
+  - d2
+  known_losses: []
+  examples: []
+- name: uml_activity_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - mermaid
+  - bpmn
+  known_losses: []
+  examples: []
+- name: uml_state_machine_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_sequence_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_communication_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_interaction_overview_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_timing_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: uml_deployment_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - structurizr
+  known_losses: []
+  examples: []
+- name: uml_profile_diagram
+  family: uml
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: c4_context_diagram
+  family: c4
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - structurizr
+  - plantuml
+  - d2
+  known_losses: []
+  examples: []
+- name: c4_container_diagram
+  family: c4
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - structurizr
+  - plantuml
+  - d2
+  known_losses: []
+  examples: []
+- name: c4_component_diagram
+  family: c4
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - structurizr
+  - plantuml
+  - d2
+  known_losses: []
+  examples: []
+- name: architecture_diagram
+  family: architecture
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: module_structure
+  family: architecture
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: deployment_allocation
+  family: architecture
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: workflow_model
+  family: behavior
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: process_model
+  family: behavior
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: state_machine
+  family: behavior
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: data_model
+  family: data
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: entity_relationship_diagram
+  family: data
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - mermaid
+  - plantuml
+  - d2
+  known_losses: []
+  examples: []
+- name: concept_map
+  family: graph
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: network_diagram
+  family: architecture
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - plantuml
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: graph_or_tree
+  family: graph
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - graphviz
+  - d2
+  - mermaid
+  known_losses: []
+  examples: []
+- name: analytical_model
+  family: analytical
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - latex
+  - markdown_table
+  - graphviz
+  - d2
+  known_losses: []
+  examples: []
+- name: mathematical_diagram
+  family: mathematical
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - latex
+  known_losses: []
+  examples: []
+- name: timeline
+  family: temporal
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: matrix_or_table_diagram
+  family: matrix
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - markdown_table
+  - dmn
+  known_losses: []
+  examples: []
+- name: decision_model
+  family: decision
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - dmn
+  - markdown_table
+  known_losses: []
+  examples: []
+- name: mixed_diagram
+  family: mixed
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []
+- name: unknown_diagram
+  family: unknown
+  required_fields:
+  - classification.primary_profile
+  - semantic_model.profile
+  - source_evidence.evidence_items
+  - visual_view
+  - rendering_targets.primary
+  - traceability
+  - validation
+  optional_fields:
+  - semantic_model.uml
+  - semantic_model.structures
+  - semantic_model.behavior
+  - semantic_model.data
+  - semantic_model.analytical
+  - semantic_model.temporal
+  - semantic_model.matrix
+  - semantic_model.mathematical
+  validation_rules:
+  - all semantic claims require evidence_refs
+  - visual claims require source_evidence links
+  - code statements map through semantic_model_to_code
+  - known target losses are declared
+  preferred_notations:
+  - d2
+  - graphviz
+  - mermaid
+  known_losses: []
+  examples: []

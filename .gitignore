@@ -1,0 +1,25 @@
+# Runtime/generated working data (if created by an external interface or future orchestrator)
+work/
+dist/
+input/
+logs/
+*.log
+*.pdf
+
+# PDF/QA captures are runtime artifacts and are not committed.
+**/rendered-markdown/
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local/editor/OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets tooling
+.secrets.baseline

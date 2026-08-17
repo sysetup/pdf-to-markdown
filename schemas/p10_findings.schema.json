@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/p10_findings.schema.json",
+  "title": "P10 Structured Findings Dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "p10_findings"
+  ],
+  "properties": {
+    "p10_findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "book_id",
+        "run_id",
+        "created_utc",
+        "run_status",
+        "summary",
+        "findings"
+      ],
+      "properties": {
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "run_status": {
+          "type": "string",
+          "enum": [
+            "SUCCESS",
+            "PARTIAL",
+            "BLOCKED",
+            "FAILED"
+          ]
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "candidate_count",
+            "confirmed_count",
+            "repaired_count",
+            "blocked_count",
+            "false_positive_count",
+            "manual_review_count"
+          ],
+          "properties": {
+            "candidate_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "confirmed_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "repaired_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocked_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "false_positive_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "manual_review_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "finding_id",
+              "detector_id",
+              "severity",
+              "status",
+              "defect_class",
+              "location",
+              "evidence",
+              "repair_id",
+              "residual_risk",
+              "notes"
+            ],
+            "properties": {
+              "finding_id": {
+                "type": "string",
+                "pattern": "^P10-F[0-9]{4,}$"
+              },
+              "detector_id": {
+                "type": "string",
+                "pattern": "^P10-D[0-9]{3,}$"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "S1_CRITICAL",
+                  "S2_HIGH",
+                  "S3_MEDIUM",
+                  "S4_LOW",
+                  "S5_INFO"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "candidate",
+                  "confirmed",
+                  "repaired",
+                  "blocked",
+                  "false_positive",
+                  "manual_review"
+                ]
+              },
+              "defect_class": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "line_start",
+                  "line_end",
+                  "page_label"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "line_start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "line_end": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "page_label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "evidence": {
+                "type": "array"
+              },
+              "repair_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "residual_risk": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

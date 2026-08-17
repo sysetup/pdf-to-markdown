@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/diagram_extraction_inventory.schema.json",
+  "title": "Diagram Extraction Inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_version",
+    "book_id",
+    "run_id",
+    "phase",
+    "diagrams"
+  ],
+  "properties": {
+    "project_version": {
+      "description": "Canonical project version. Must match the repository root VERSION file.",
+      "type": "string",
+      "const": "0.1.0-dev"
+    },
+    "book_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "diagrams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inventory_id",
+          "visual_id",
+          "candidate_diagram_id",
+          "source_identifier",
+          "page_label",
+          "physical_page",
+          "chapter_number",
+          "section_number",
+          "source_order",
+          "source_representation",
+          "evidence_bundle_path",
+          "evidence_channels",
+          "caption_candidate",
+          "extractability",
+          "recovery_strategy",
+          "candidate_diagram_code_notations",
+          "confidence",
+          "notes"
+        ],
+        "properties": {
+          "inventory_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visual_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_diagram_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "physical_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "chapter_number": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_representation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "extraction_method",
+              "bbox",
+              "crop_path",
+              "pdf_object_ids",
+              "image_object_ids"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "raster_image",
+                  "pdf_vector_graphics",
+                  "pdf_text_and_lines",
+                  "mixed_raster_vector_text",
+                  "page_region_crop",
+                  "unknown"
+                ]
+              },
+              "extraction_method": {
+                "type": "string"
+              },
+              "bbox": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height",
+                  "units"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "units": {
+                    "type": "string",
+                    "enum": [
+                      "pdf_points",
+                      "pixels",
+                      "unknown"
+                    ]
+                  }
+                }
+              },
+              "crop_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pdf_object_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "image_object_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            }
+          },
+          "evidence_bundle_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_channels": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ocr",
+              "pdf_text",
+              "vector_primitives",
+              "layout_geometry",
+              "caption",
+              "nearby_text",
+              "legend_or_callouts"
+            ],
+            "properties": {
+              "ocr": {
+                "$ref": "#/$defs/evidence_channel_status"
+              },
+              "pdf_text": {
+                "$ref": "#/$defs/evidence_channel_status"
+              },
+              "vector_primitives": {
+                "$ref": "#/$defs/evidence_channel_status"
+              },
+              "layout_geometry": {
+                "$ref": "#/$defs/evidence_channel_status"
+              },
+              "caption": {
+                "$ref": "#/$defs/evidence_channel_status"
+              },
+              "nearby_text": {
+                "$ref": "#/$defs/evidence_channel_status"
+              },
+              "legend_or_callouts": {
+                "$ref": "#/$defs/evidence_channel_status"
+              }
+            }
+          },
+          "caption_candidate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "extractability": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "requires_reconstruction",
+              "requires_crop",
+              "blocked",
+              "unknown"
+            ]
+          },
+          "recovery_strategy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_diagram_code_notations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "plantuml",
+                "structurizr",
+                "d2",
+                "mermaid",
+                "graphviz",
+                "bpmn",
+                "dmn",
+                "latex",
+                "markdown_table"
+              ]
+            },
+            "uniqueItems": true,
+            "default": []
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          }
+        }
+      },
+      "default": []
+    }
+  },
+  "$defs": {
+    "evidence_channel_status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "not_present",
+        "unreadable",
+        "pending",
+        "blocked"
+      ]
+    }
+  }
+}

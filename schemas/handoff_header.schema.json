@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/handoff_header.schema.json",
+  "title": "Handoff Header",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handoff_type",
+    "phase_executed",
+    "phase_status",
+    "next_phase",
+    "pdf_confrontation_status",
+    "blocking_issues",
+    "critical_issues"
+  ],
+  "properties": {
+    "handoff_type": {
+      "type": "string",
+      "const": "phase_handoff"
+    },
+    "phase_executed": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "phase_status": {
+      "description": "Artifact-local alias of the canonical run outcome state: complete=SUCCESS, partial=PARTIAL, blocked=BLOCKED, failed=FAILED.",
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    },
+    "next_phase": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ]
+    },
+    "pdf_confrontation_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "blocked",
+        "not_required"
+      ]
+    },
+    "blocking_issues": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "critical_issues": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

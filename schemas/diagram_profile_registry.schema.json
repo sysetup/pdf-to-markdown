@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/diagram_profile_registry.schema.json",
+  "title": "Diagram Profile Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_version",
+    "profiles"
+  ],
+  "properties": {
+    "project_version": {
+      "description": "Canonical project version. Must match the repository root VERSION file.",
+      "type": "string",
+      "const": "0.1.0-dev"
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "family",
+          "required_fields",
+          "optional_fields",
+          "validation_rules",
+          "preferred_notations",
+          "known_losses",
+          "examples"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "uml_class_diagram",
+              "uml_object_diagram",
+              "uml_package_diagram",
+              "uml_component_diagram",
+              "uml_composite_structure_diagram",
+              "uml_use_case_diagram",
+              "uml_activity_diagram",
+              "uml_state_machine_diagram",
+              "uml_sequence_diagram",
+              "uml_communication_diagram",
+              "uml_interaction_overview_diagram",
+              "uml_timing_diagram",
+              "uml_deployment_diagram",
+              "uml_profile_diagram",
+              "c4_context_diagram",
+              "c4_container_diagram",
+              "c4_component_diagram",
+              "architecture_diagram",
+              "module_structure",
+              "deployment_allocation",
+              "workflow_model",
+              "process_model",
+              "state_machine",
+              "data_model",
+              "entity_relationship_diagram",
+              "concept_map",
+              "network_diagram",
+              "graph_or_tree",
+              "analytical_model",
+              "mathematical_diagram",
+              "timeline",
+              "matrix_or_table_diagram",
+              "decision_model",
+              "mixed_diagram",
+              "unknown_diagram"
+            ]
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "uml",
+              "c4",
+              "architecture",
+              "behavior",
+              "data",
+              "analytical",
+              "mathematical",
+              "temporal",
+              "matrix",
+              "decision",
+              "graph",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "required_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "optional_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "validation_rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "preferred_notations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "plantuml",
+                "structurizr",
+                "d2",
+                "mermaid",
+                "graphviz",
+                "bpmn",
+                "dmn",
+                "latex",
+                "markdown_table"
+              ]
+            },
+            "default": []
+          },
+          "known_losses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "feature",
+                "policy"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "plantuml",
+                    "structurizr",
+                    "d2",
+                    "mermaid",
+                    "graphviz",
+                    "bpmn",
+                    "dmn",
+                    "latex",
+                    "markdown_table"
+                  ]
+                },
+                "feature": {
+                  "type": "string"
+                },
+                "policy": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": []
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          }
+        }
+      }
+    }
+  }
+}

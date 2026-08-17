@@ -1,0 +1,324 @@
+project_version: "0.1.0-dev"
+book:
+  id: example-book
+  title: Example Book
+location:
+  chapter:
+    number: "1"
+    title: Example Chapter
+  section:
+    number: "1.1"
+    title: Example Section
+  page_label: "12"
+  physical_page: 12
+  source_order: 1
+  markdown_anchor: fig-example-class
+  nearby_context:
+    - "Example context around the source diagram."
+diagram:
+  id: fig-example-class
+  source_identifier: "Figure 1.1"
+  caption: "Figure 1.1 Example UML class diagram."
+  title: "Example UML class diagram"
+  diagram_family: uml
+  source_representation_summary: "P5 locked crop with visible class boxes and association line."
+source_evidence:
+  evidence_items:
+    - id: ev-001
+      kind: visual_label
+      channel: locked_crop
+      statement: "Class label 'Order' is visible in a rectangular class symbol."
+      region_ref: ve-order
+      text: "Order"
+      depends_on: []
+      model_paths:
+        - semantic_model.elements[0]
+      visual_refs:
+        - ve-order
+      code_refs: []
+      confidence: high
+      uncertainty: null
+    - id: ev-002
+      kind: connector
+      channel: locked_crop
+      statement: "A solid association line connects Order and Customer."
+      region_ref: path-order-customer
+      text: null
+      depends_on: []
+      model_paths:
+        - semantic_model.relationships[0]
+      visual_refs:
+        - path-order-customer
+      code_refs: []
+      confidence: high
+      uncertainty: null
+  observed:
+    - "Order class label is visible."
+    - "Customer class label is visible."
+    - "Solid association line is visible between Order and Customer."
+  inferred: []
+  assumptions: []
+  unknowns: []
+  contradictions: []
+  evidence_coverage:
+    labels: complete
+    connectors: complete
+    arrowheads: not_present
+    containment: not_present
+    compartments: partial
+    ordering: not_applicable
+    layout: partial
+    legend: not_present
+    axes: not_applicable
+    formulas: not_applicable
+    uml_notation: partial
+classification:
+  primary_profile: uml_class_diagram
+  secondary_profiles: []
+  uml_diagram_type: class
+  abstraction_level: logical
+  viewpoint: static_structure
+  notation_candidates:
+    - notation: plantuml
+      fit: preferred
+      reason: "PlantUML preserves class associations and compartments."
+      known_losses: []
+  selected_notation: plantuml
+  selection_rationale: "The visible diagram is a UML class diagram."
+  confidence: high
+semantic_model:
+  profile: uml_class_diagram
+  abstraction_level: logical
+  viewpoint: static_structure
+  elements:
+    - id: cls-order
+      kind: uml_class
+      label: Order
+      namespace: null
+      parent: null
+      stereotypes: []
+      tags: {}
+      properties: {}
+      evidence_refs:
+        - ev-001
+      visual_refs:
+        - ve-order
+      source_visible_order: 1
+      unknowns: []
+      confidence: high
+    - id: cls-customer
+      kind: uml_class
+      label: Customer
+      namespace: null
+      parent: null
+      stereotypes: []
+      tags: {}
+      properties: {}
+      evidence_refs:
+        - ev-001
+      visual_refs:
+        - ve-customer
+      source_visible_order: 2
+      unknowns: []
+      confidence: high
+  relationships:
+    - id: assoc-order-customer
+      kind: association
+      source: cls-order
+      target: cls-customer
+      label: null
+      direction: undirected
+      source_role: null
+      target_role: null
+      source_multiplicity: null
+      target_multiplicity: null
+      navigability: unspecified
+      aggregation: none
+      ordering: null
+      guard: null
+      condition: null
+      effect: null
+      message_kind: null
+      protocol: null
+      evidence_refs:
+        - ev-002
+      visual_refs:
+        - path-order-customer
+      unknowns:
+        - "Multiplicity is not visible."
+      confidence: high
+  structures:
+    groups: []
+    containers: []
+    compartments: []
+    ports: []
+    lanes: []
+    regions: []
+    panels: []
+    boundaries: []
+  behavior: {}
+  data: {}
+  analytical: {}
+  constraints: []
+  annotations: []
+  profile_extensions: {}
+  uml:
+    uml_common: {}
+    uml_notation_primitives: {}
+    class_diagram:
+      classifiers:
+        - id: cls-order
+          kind: class
+          name: Order
+          namespace: null
+          is_abstract: false
+          is_active: false
+          visibility: public
+          stereotypes: []
+          template_parameters: []
+          attributes: []
+          operations: []
+          compartments: {}
+          evidence_refs:
+            - ev-001
+      associations:
+        - id: assoc-order-customer
+          source: cls-order
+          target: cls-customer
+          name: null
+          evidence_refs:
+            - ev-002
+      generalizations: []
+      realizations: []
+      dependencies: []
+      constraints: []
+      notes: []
+      packages: []
+visual_view:
+  coordinate_system:
+    origin: top_left
+    units: px
+  canvas:
+    coordinate_space: crop
+  visual_elements:
+    - id: ve-order
+      semantic_ref: cls-order
+      shape: rectangle
+      bounds:
+        x: 10
+        y: 20
+        width: 120
+        height: 60
+        units: px
+        coordinate_space: crop
+      compartments: []
+      style: {}
+      role: class_symbol
+      evidence_refs:
+        - ev-001
+    - id: ve-customer
+      semantic_ref: cls-customer
+      shape: rectangle
+      bounds: null
+      compartments: []
+      style: {}
+      role: class_symbol
+      evidence_refs:
+        - ev-001
+  visual_paths:
+    - id: path-order-customer
+      semantic_ref: assoc-order-customer
+      kind: solid_line
+      source_visual_ref: ve-order
+      target_visual_ref: ve-customer
+      terminals: {}
+      labels: []
+      route: {}
+      evidence_refs:
+        - ev-002
+  visual_text: []
+  spatial_relationships:
+    - id: sr-001
+      subject: ve-order
+      relation: left_of
+      object: ve-customer
+      semantic_relevance: layout_only
+      evidence_refs:
+        - ev-001
+  containment: []
+  attachments: []
+  compartments: []
+  layout_groups: []
+  panels: []
+  legend: []
+  style_semantics: []
+rendering_targets:
+  primary:
+    notation: plantuml
+    extension: ".puml"
+    path: ./assets/figures/ch-01/p-012/figure-1-1-example-uml-class-diagram.puml
+    code_generation_profile: uml_class_strict
+    supported_features:
+      - classifiers
+      - associations
+    unsupported_features: []
+    known_losses: []
+    self_check_status: checked
+    tool_validation: {}
+    selection_rationale: "PlantUML is the preferred target for UML class diagrams."
+  alternates: []
+  rendering_constraints: []
+traceability:
+  source_to_semantic_model:
+    - source: ev-001
+      target: semantic_model.elements[0]
+      mapping_kind: visible_label
+      status: mapped
+      evidence_refs:
+        - ev-001
+      notes: null
+  source_to_visual_view:
+    - source: ev-001
+      target: visual_view.visual_elements[0]
+      mapping_kind: geometry
+      status: mapped
+      evidence_refs:
+        - ev-001
+      notes: null
+  semantic_model_to_visual_view:
+    - source: semantic_model.elements[0]
+      target: visual_view.visual_elements[0]
+      mapping_kind: semantic_to_visual
+      status: mapped
+      evidence_refs:
+        - ev-001
+      notes: null
+  semantic_model_to_code: []
+  code_to_source: []
+  uncertainty_to_source: []
+validation:
+  schema_status: pass
+  package_status: pass
+  evidence_status: partial
+  semantic_status: pass
+  visual_status: partial
+  profile_status: pass
+  uml_status:
+    conformance_level: semantic_partial
+    diagram_type: class
+    findings: []
+  code_status: pass
+  link_status: pass
+  blocker_status: clear
+  findings: []
+compatibility:
+  elements_relationships_projection:
+    elements_from:
+      - semantic_model.elements
+      - semantic_model.uml.class_diagram.classifiers
+    relationships_from:
+      - semantic_model.relationships
+      - semantic_model.uml.class_diagram.associations
+  degradation_notes:
+    - "compatibility projection omits visual_view and rendering loss metadata."
+  unsupported_features: []

@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/diagram_capture_lock.schema.json",
+  "title": "Diagram Capture Lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_version",
+    "book_id",
+    "diagram_id",
+    "phase",
+    "source",
+    "locked_crop",
+    "boundary_review",
+    "exclusion_checks",
+    "evidence_bundle_path",
+    "observations_path",
+    "status",
+    "notes"
+  ],
+  "properties": {
+    "project_version": {
+      "description": "Canonical project version. Must match the repository root VERSION file.",
+      "type": "string",
+      "const": "0.1.0-dev"
+    },
+    "book_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "diagram_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "const": "P5"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_label",
+        "physical_page",
+        "source_order"
+      ],
+      "properties": {
+        "page_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "physical_page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "locked_crop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bbox",
+        "sha256",
+        "crop_status",
+        "caption_policy",
+        "confidence"
+      ],
+      "properties": {
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "crop_status": {
+          "type": "string",
+          "enum": [
+            "locked",
+            "needs_manual_review",
+            "blocked"
+          ]
+        },
+        "caption_policy": {
+          "type": "string",
+          "enum": [
+            "caption_outside_crop",
+            "caption_inside_diagram",
+            "caption_ambiguous",
+            "no_caption_found"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "boundary_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "margin_status",
+        "clipping_status"
+      ],
+      "properties": {
+        "top": {
+          "$ref": "#/$defs/boundary_side"
+        },
+        "right": {
+          "$ref": "#/$defs/boundary_side"
+        },
+        "bottom": {
+          "$ref": "#/$defs/boundary_side"
+        },
+        "left": {
+          "$ref": "#/$defs/boundary_side"
+        },
+        "margin_status": {
+          "$ref": "#/$defs/review_status"
+        },
+        "clipping_status": {
+          "$ref": "#/$defs/review_status"
+        }
+      }
+    },
+    "exclusion_checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adjacent_columns",
+        "nearby_paragraphs",
+        "headers",
+        "footers",
+        "page_numbers",
+        "unrelated_captions",
+        "unrelated_graphics",
+        "tables",
+        "page_or_scanner_background"
+      ],
+      "properties": {
+        "adjacent_columns": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "nearby_paragraphs": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "headers": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "footers": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "page_numbers": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "unrelated_captions": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "unrelated_graphics": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "tables": {
+          "$ref": "#/$defs/exclusion_status"
+        },
+        "page_or_scanner_background": {
+          "$ref": "#/$defs/exclusion_status"
+        }
+      }
+    },
+    "evidence_bundle_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observations_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "locked",
+        "partial",
+        "blocked"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "$defs": {
+    "bbox": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height",
+        "units"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "pdf_points",
+            "pixels",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "boundary_side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/review_status"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "uncertain",
+        "blocked"
+      ]
+    },
+    "exclusion_status": {
+      "type": "string",
+      "enum": [
+        "absent",
+        "excluded",
+        "present_blocking",
+        "uncertain"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
+  }
+}
