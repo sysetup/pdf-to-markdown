@@ -133,7 +133,7 @@ For changes to sources, schemas, examples, or documentation, follow the complete
 | Location | Responsibility |
 |---|---|
 | `modules/`, `phases/`, `execution-ledgers/`, `appendices/` | normative prompt sources |
-| `runtime/` | compiled runtime contract and operator example |
+| `runtime/` | compiled runtime contract and operator prompts |
 | `schemas/`, `examples/` | machine-readable maintenance contracts |
 | `build/` | deterministic build and contract validation |
 | `docs/` | product, operator, toolchain, versioning, and maintainer guidance |
@@ -143,6 +143,7 @@ Release verification combines implemented build/contract checks with maintainer 
 ## DOCUMENT BUS
 
 - [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) — operation and `RUN_MANIFEST` guidance
+- [`runtime/cleanup-prompt.md`](runtime/cleanup-prompt.md) — standalone cleanup of completed books using only the original PDF and current Markdown
 - [`docs/PRODUCT.md`](docs/PRODUCT.md) — product and distribution contract
 - [`docs/VERSIONING.md`](docs/VERSIONING.md) — canonical version policy
 - [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md) — optional host tooling and support status

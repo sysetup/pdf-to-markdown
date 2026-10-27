@@ -64,6 +64,12 @@ Do not use this workflow as the first choice when you need:
 - stylistic rewriting
 - simplified prose
 
+## Standalone cleanup of completed books
+
+Use [`runtime/cleanup-prompt.md`](../runtime/cleanup-prompt.md) when a completed book still contains extraction residue and only its original PDF and current Markdown are available. Supply `SOURCE_PDF` and `MARKDOWN_TARGET`; the target may be one file or a directory containing a multi-file book. The prompt repairs the existing product, inspects the full rendered book against source evidence, and creates its own recovery checkpoint outside the product directory. It requires no prior reports or manifests and runs independently of the P1-P10 workflow described below.
+
+Invoke it again with the same input paths to continue cleanup or verify a corrected book. A valid checkpoint can accelerate recovery after its hashes and validation conditions are checked; missing recovery records do not prevent a fresh review. Process other books using their own PDF/Markdown pairs and separate recovery evidence.
+
 ## Before you begin
 
 ### Required
